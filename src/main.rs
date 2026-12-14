@@ -5,7 +5,7 @@ use rand::seq::{IndexedRandom, SliceRandom};
 #[allow(unused_imports)]
 use rand::{RngExt, SeedableRng, random};
 
-const UPPERCASE: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // Yeah, I know you're mad that I'm not using these.
+const UPPERCASE: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // Yeah, compiler, I know you're mad that I'm not using these.
 const LOWERCASE: &str = "abcdefghijklmnopqrstuvwxyz"; // Please, it's 1.0, Shut the fuck up.
 const DIGITS: &str = "0123456789";
 const SYMBOLS: &str = "!@#$%^&*";
@@ -31,16 +31,17 @@ fn main() {
 }
 
 fn generate_8() -> String {
-    // Here, you're promising to return a STRING.
+    // Here, you're using the type hint to  promise you'll return a STRING.
     let mut rng = rand::rng(); // RNG ALSO needs mut here because every time you ask for a value, its state changes. It can't change if it's immutable.
     let mut password_8 = String::new(); // Generated empty string, mutable so we can put the shuffled characters in.
 
-    // This loop is repeated, and responsible for all generation.
+    // This loop is recycled for the entirety of the program. Technically, that should mean I am really good. It does not mean that in reality.
     for i in 0..8 {
-        let ch = *ALL.as_bytes().choose(&mut rng).unwrap() as char; // You need to have this as char as this gives you a u8 byte,
-        password_8.push(ch); // then this little fucker takes that char, and pushes it to the password string.
+        let ch = *ALL.as_bytes().choose(&mut rng).unwrap() as char; // You need to have this as char as this line gives you a u8 byte,
+        password_8.push(ch); // then this line takes that char, and puts it in the password string created on line 36.
     }
-    return password_8; // You return OUTSIDE of the loop, because if you do return INSIDE the loop, it will only do it ONCE, and not go through the entire range.
+    return password_8; // You return OUTSIDE of the loop, because if you do return INSIDE the loop, it will only go through one iteration, 
+    // and not through the entire range.
 }
 
 fn generate_16() -> String {
@@ -48,7 +49,7 @@ fn generate_16() -> String {
     let mut password_16 = String::new();
 
     for i in 0..16 {
-        let ch = *ALL.as_bytes().choose(&mut rng).unwrap() as char; // The asterisk here is so gay it's spinning in circles.
+        let ch = *ALL.as_bytes().choose(&mut rng).unwrap() as char; // The asterisk here is so gay, who thought of this in a language? 
         password_16.push(ch);
     }
     return password_16; // Remember to make these numeric changes here, you don't want the main function getting
@@ -60,10 +61,10 @@ fn generate_32() -> String {
     let mut rng = rand::rng();
     let mut password_32 = String::new();
 
-    // Interestingly enough, you can tell the program to start at 0 or 1 or anything depending on the first number on the left of ..(other number)
+    // Interestingly enough, you can tell the loop to start at 0, or 1, or anything depending on the first number on the left of ..(other number).
     for i in 0..32 {
         // The "ch" variable is consistent across all the reused loops because we give ownership back to each
-        // generation of "generate_X" in each new variation of it, so it's allowed to be the same.
+        // generation of "generate_X" in each new variation of it, so it's allowed to be the same. Main() never sees it. 
         let ch = *ALL.as_bytes().choose(&mut rng).unwrap() as char;
         password_32.push(ch);
     }
