@@ -63,8 +63,7 @@ fn generate_32() -> String {
 
     // Interestingly enough, you can tell the loop to start at 0, or 1, or anything depending on the first number on the left of ..(other number).
     for i in 0..32 {
-        // The "ch" variable is consistent across all the reused loops because we give ownership back to each
-        // generation of "generate_X" in each new variation of it, so it's allowed to be the same. Main() never sees it. 
+        // The "ch" variable is consistent across all the reused loops because of "local scope", main() never sees, and never cares. 
         let ch = *ALL.as_bytes().choose(&mut rng).unwrap() as char;
         password_32.push(ch);
     }
